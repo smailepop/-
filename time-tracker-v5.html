@@ -2307,7 +2307,10 @@
                 timer.completed = true;
                 clearInterval(timerIntervals[timerId]);
                 
-                const totalSeconds = Math.round(timer.elapsed / 1000);
+                // 画面に出ている秒数（切り捨て）をもとに、1秒でも端数があれば1分に繰り上げる
+                // 例：10分1秒 → 11分0秒 ／ 10分0秒 → 10分0秒のまま
+                const rawSeconds = Math.floor(timer.elapsed / 1000);
+                const totalSeconds = Math.ceil(rawSeconds / 60) * 60;
                 if (totalSeconds > 0) {
                     records.push({
                         id: Date.now().toString(),
